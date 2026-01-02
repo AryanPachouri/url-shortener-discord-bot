@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+        body{
+            display:flex;
+            flex-direction:column;
+            align-items:center;
+            justify-content:center;
+            font-family:sans-serif;
+        }
+        h1{
+            color:teal;
+        }       
+    </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Page</title>
+</head>
+<body>
+    <h1>
+        Welcome to the URL Shortener Service
+    </h1>
+    <% if (locals.shortURL) { %>        
+        <p style="color:red;">Shorten URL is here:  <%= shortURL %> </p>
+    <%  
+    } %>
+    <form action="/url" method="POST">
+        <input type="url" name="url" placeholder="Enter URL to shorten" required style="width:300px; height:30px; font-size:16px;">
+        <button type="submit" style="height:36px; font-size:16px;">Shorten URL</button>
+    </form>
+    <div>
+        <% if (locals.urls && urls.length > 0) { %>
+            <table>
+                    <tr>
+                        <th>S.No</th>
+                        <th>Original URL</th>
+                        <th>Shortened URL</th>
+                        <th>Visit Count</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% urls.forEach(function(url, index) { %>
+                        <tr>
+                            <td><%= index + 1 %></td>
+                            <td><%= url.redirectURL %></td>
+                            <td><%= url.shortId %></td>
+                            <td><%= url.visitHistory.length %></td>
+                        </tr>
+                    <% }); %>
+                </tbody>
+            </table>
+        <% } %>
+    </div>
+</body>
+</html>
